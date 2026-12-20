@@ -1,0 +1,505 @@
+* {
+    margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  height: 120px;
+  width: 100%;
+  display: grid;
+  /* L'IA m'a aidé avec ces colonnes pour garder le titre au centre. */
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 16px;
+  background-color: var(--header-color);
+}
+
+header > :first-child { 
+  justify-self: start;       
+}
+
+header > :nth-child(2) {  
+  justify-self: center;
+}
+
+header > :last-child {  
+  justify-self: end;
+}
+
+/* j'ai utilisé de l'ia pour les trois codes au dessus car je ne n'arrive pas à le faire moi même */
+
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.burger-container {
+  position: relative;
+  justify-self: end;
+}
+
+.burger-button {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 2px solid rgb(85, 85, 85);
+  border-radius: 50%;
+  background-color: var(--header-color);
+  cursor: pointer;
+}
+
+.burger-button span {
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--text-color);
+}
+
+/* L'IA m'a aidé à cacher le menu puis à l'animer sous le bouton parce ce n'était pas bien fait tout seul donc j'ai utilisé de l'IA */
+.burger-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 190px;
+  padding: 10px;
+  background-color: var(--header-color);
+  border: 1px solid rgb(85, 85, 85);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.burger-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.burger-menu .back-button {
+  height: auto;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.LightMode,
+.back-button {
+  height: 80px;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  margin: 0;
+  background-color: var(--header-color);
+  color: var(--text-color);
+  border: 2px solid rgb(85, 85, 85);
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 32px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+body.light-mode .LightMode,
+body.light-mode .back-button {
+  border-color: rgb(150, 150, 150);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.boxe {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background-image: url("Poster.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: gray;
+  border-radius: 15px;
+  min-height: 500px;
+  width: 100%;
+}
+
+.boxe0 {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  height: 90%;
+  width: 30%;
+  padding: 20px;
+}
+.boxe2 {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  height: 90%;
+  width: 30%;
+  padding: 20px;
+}
+.boxe4 {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  height: 90%;
+  width: 30%;
+  padding: 20px;
+}
+
+.boxeT1 {
+  background-color: rgb(53, 53, 53);
+  background-color: rgb(132, 132, 132);
+  cursor: pointer;
+  width: 100%;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  padding: 15px;
+}
+.boxeT3 {
+  background-color: rgb(43, 43, 43);
+  background-color: rgb(132, 132, 132);
+  cursor: pointer;
+  width: 100%;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  padding: 15px;
+}
+.boxeT5 {
+  background-color: rgb(48, 48, 48);
+  background-color: rgb(132, 132, 132);
+  cursor: pointer;
+  width: 100%;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+details p {
+  color: black;
+  font-weight: normal;
+  font-size: 16px;
+  margin-top: 15px;
+  line-height: 1.4;
+}
+
+.boxe6 {
+  background-image: url(Poster2.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(36, 36, 36);
+  border-radius: 15px;
+  width: 100%;
+  min-height: 450px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.bouton-defilant {
+  padding: 24px 16px;
+  width: 500px;
+  background-color: rgb(47, 47, 47);
+  color: white;
+  border: 2px solid rgb(85, 85, 85);
+  border-radius: 5px;
+  cursor: pointer;
+  position: relative;
+  font-size: 32px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.LightMode {
+  height: 80px;
+  padding: 16px;
+  background-color: rgb(47, 47, 47);
+  color: white;
+  border: 2px solid rgb(85, 85, 85);
+  border-radius: 50px;
+  cursor: pointer;
+  position: relative;
+  font-size: 32px;
+  overflow: hidden;
+  white-space: nowrap;
+  
+}
+
+.texte-marquee {
+  display: inline-block;
+  padding-left: 100%;
+  animation: defilement 8s linear infinite;
+}
+
+/* L'IA m'a aidé avec cette animation qui fait défiler le titre en boucle. je ne savais pas comment faire mais doncj'ai appris comme ca */
+@keyframes defilement {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-100%, 0);
+  }
+}
+.footer {
+  background-color: rgb(36, 36, 36);
+  width: 100%;
+  padding: 30px 0;
+  text-align: center;
+  border-top: 3px solid rgb(203, 90, 21);
+  margin-top: 40px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  color: rgb(255, 51, 0);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer p {
+  color: rgb(170, 170, 170);
+  font-size: 12px;
+  margin: 0;
+}
+
+.highlighted {
+  background-color: white;
+  color: gray;
+}
+
+
+:root {
+  --text-color: white;
+  --background-color: black;
+  --header-color: rgb(36, 36, 36);
+  --box-color: rgb(132, 132, 132);
+  --box-container-color: rgba(0, 0, 0, 0.85);
+  --footer-color: rgb(36, 36, 36);
+  --title-color: rgb(255, 51, 0);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+body.light-mode {
+  --text-color: rgb(30, 30, 30);
+  --background-color: rgb(245, 245, 245);
+  --header-color: rgb(220, 220, 220);
+  --box-color: rgb(245, 245, 245);
+  --box-container-color: rgba(255, 255, 255, 0.90);
+  --footer-color: rgb(220, 220, 220);
+  --title-color: rgb(180, 45, 0);
+}
+
+header {
+  background-color: var(--header-color);
+  color: var(--text-color);
+}
+
+.boxe0,
+.boxe2,
+.boxe4 {
+  background-color: var(--box-container-color);
+}
+
+
+.boxeT1,
+.boxeT3,
+.boxeT5,
+.bouton-defilant,
+.LightMode,
+.boxe6 {
+  background-color: var(--box-color);
+  color: var(--text-color);
+}
+
+.footer {
+  background-color: var(--footer-color);
+  color: var(--text-color);
+}
+
+body.light-mode details p {
+  color: rgb(30, 30, 30);
+}
+
+h1 {
+  color: var(--title-color);
+}
+
+.boxe6 h2,
+body.light-mode .boxe6 h2 {
+  color: white;
+}
+
+.monster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding: 40px;
+  align-items: stretch;
+}
+
+.monster-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--box-container-color);
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  padding: 20px;
+}
+
+.monster-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.monster-card .boxeT1,
+.monster-card .boxeT3,
+.monster-card .boxeT5 {
+  width: 100%;
+}
+
+.monster-card details p {
+  color: black;
+}
+
+body.light-mode .monster-card details p {
+  color: rgb(30, 30, 30);
+}
+
+
+@media (max-width: 700px) {
+  .personnage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .personnage-page {
+    padding: 30px 12px;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .monster-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 500px) {
+  .monster-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pour les trois paragraphes du dessus, c'est quand je verifiais si les pages etaient toutes responsive que j'ai vu que ce n'était pas beau visuellement donc j'ai essayé de résoudre le problème et au final j'ai réussi grâce à l'IA */
+
+.personnage-page {
+  width: 100%;
+  padding: 40px 20px;
+  background-image: url("Poster.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--box-container-color);
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.personnage-page h1 {
+  text-align: center;
+  margin-bottom: 35px;
+  color: var(--title-color);
+}
+
+.personnage-section {
+  margin-bottom: 40px;
+}
+
+.personnage-section:last-child {
+  margin-bottom: 0;
+}
+
+.personnage-section h2 {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgb(203, 90, 21);
+  color: var(--title-color);
+}
+
+.personnage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Évite qu'une carte ouverte étire aussi la carte voisine. j'ai eu ce probleme et je n'arrive pas à le résoudre donc j'ai recherché avec de l'IA. */
+  align-items: start;
+  gap: 20px;
+}
+
+.personnage-card {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+
